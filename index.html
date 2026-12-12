@@ -185,81 +185,46 @@ function generateScript() {
   const baseDuration = Math.floor(duration / sceneCount);
   const remainder = duration % sceneCount;
 
-  const styles = {
-    "Science Fiction": {
-      setting: "futuristic atmosphere, advanced technology and mysterious discoveries",
-      discovery: "an unexplained signal reveals something beyond human understanding",
-      conflict: "technology begins behaving unpredictably, creating a dangerous mystery",
-      twist: "the mysterious signal appears to have a connection to the protagonist",
-      ending: "a mysterious revelation opens the door to a much larger universe"
-    },
-    "Fantasy": {
-      setting: "an ancient world filled with magic, forgotten kingdoms and secrets",
-      discovery: "a forgotten magical object reveals an extraordinary power",
-      conflict: "an ancient force awakens and threatens everything around the hero",
-      twist: "the hero discovers an unexpected truth about their own destiny",
-      ending: "a magical revelation changes the future of the kingdom"
-    },
-    "Drama": {
-      setting: "an emotionally rich world with personal struggles and meaningful relationships",
-      discovery: "an unexpected revelation changes the protagonist's understanding of the past",
-      conflict: "a difficult decision puts everything important at risk",
-      twist: "the protagonist realizes that the truth is more complicated than expected",
-      ending: "an emotional final moment gives the story a lasting meaning"
-    },
-    "Mystery": {
-      setting: "a mysterious atmosphere filled with clues and unanswered questions",
-      discovery: "a strange clue connects several seemingly unrelated events",
-      conflict: "new evidence challenges everything the protagonist believes",
-      twist: "the hidden truth is completely different from the original assumption",
-      ending: "one final clue reveals a surprising connection"
-    },
-    "Adventure": {
-      setting: "a vast unexplored world filled with extraordinary locations",
-      discovery: "an unexpected discovery leads the hero toward an unknown destination",
-      conflict: "a major obstacle tests the hero's determination",
-      twist: "an unexpected discovery changes the entire journey",
-      ending: "the journey concludes with a spectacular new beginning"
-    }
-  };
-
-  const style = styles[genre] || styles["Science Fiction"];
-
   const scenes = [
     {
       title: "The Opening",
-      visual: `Establish the world of the story: ${idea}. Introduce the main character in a visually striking environment. Use atmospheric details to establish the mood and create curiosity.`,
-      camera: "Wide establishing shot with a slow cinematic push-in",
-      lighting: "Atmospheric lighting with deep shadows and subtle highlights",
-      narration: `Every extraordinary journey begins with a moment that changes everything. ${style.setting}.`
+      visual: `Establish the world: ${idea}. Show the protagonist alone in the environment. Reveal the location through atmospheric details and a striking opening image.`,
+      camera: "Wide establishing shot, slowly pushing toward the protagonist.",
+      lighting: "Atmospheric lighting, deep shadows and subtle highlights.",
+      narration: "In a world where nobody expected anything extraordinary, one discovery was about to change everything.",
+      dialogue: "Protagonist: Something feels different today."
     },
     {
       title: "The Discovery",
-      visual: `Show the protagonist noticing something unexpected connected to the central story: ${idea}. Build tension through environmental details, close-up reactions and a significant discovery. ${style.discovery}.`,
-      camera: "Slow tracking shot followed by a detailed close-up",
-      lighting: "Dramatic contrast with focused highlights",
-      narration: "At first, it seemed like an ordinary discovery. But something about it was not right."
+      visual: `The protagonist explores the environment connected to ${idea}. A mysterious detail catches their attention. Show the discovery clearly through visual storytelling.`,
+      camera: "Slow tracking shot followed by an extreme close-up.",
+      lighting: "Focused highlights with dramatic contrast.",
+      narration: "Then, hidden among the silence, something unexpected appeared.",
+      dialogue: "Protagonist: Wait... what is that?"
     },
     {
       title: "The Conflict",
-      visual: `The protagonist faces the consequences of the discovery. Show a clear visual obstacle, emotional reaction and increasing tension. ${style.conflict}.`,
-      camera: "Dynamic tracking shot with dramatic close-ups",
-      lighting: "Low-key cinematic lighting with strong contrast",
-      narration: "Then everything changed. The truth was far more dangerous than anyone could have imagined."
+      visual: `The discovery becomes a serious challenge. Show the protagonist reacting to the unexpected situation described in ${idea}. Build suspense with environmental movement and changing expressions.`,
+      camera: "Dynamic camera movement followed by a dramatic close-up.",
+      lighting: "Low-key lighting with strong cinematic shadows.",
+      narration: "What began as a simple discovery had become something much bigger.",
+      dialogue: "Protagonist: I have to find out what's happening."
     },
     {
       title: "The Turning Point",
-      visual: `The protagonist makes a crucial decision that changes the direction of the story. Reveal an important clue or unexpected development. ${style.twist}.`,
-      camera: "Slow-motion close-up transitioning into a sweeping wide shot",
-      lighting: "Strong directional light with atmospheric shadows",
-      narration: "There was only one choice left. Face the unknown, or lose everything."
+      visual: `The protagonist makes a crucial decision. Reveal a new clue connected to ${idea}, changing the audience's understanding of the situation.`,
+      camera: "Slow-motion close-up transitioning into a sweeping wide shot.",
+      lighting: "Directional lighting with atmospheric highlights.",
+      narration: "Suddenly, the truth became impossible to ignore.",
+      dialogue: "Protagonist: Now I understand."
     },
     {
       title: "The Ending",
-      visual: `Bring the central story idea to a memorable cinematic conclusion: ${idea}. Deliver an emotional or surprising final image. ${style.ending}.`,
-      camera: "Epic wide closing shot with a slow cinematic pull-back",
-      lighting: "Beautiful atmospheric lighting with a dramatic final highlight",
-      narration: "And just when the journey seemed complete, a new mystery began."
+      visual: `Conclude the story of ${idea} with a powerful cinematic reveal. Show the protagonist facing the consequences of the journey. End with a memorable visual moment.`,
+      camera: "Epic wide shot with a slow cinematic pull-back.",
+      lighting: "Beautiful atmospheric lighting with a dramatic final highlight.",
+      narration: "And just when everything seemed over, a new mystery began.",
+      dialogue: "Protagonist: This is only the beginning."
     }
   ];
 
@@ -295,9 +260,7 @@ NARRATION:
 ${scene.narration}
 
 DIALOGUE:
-${i === 0 ? "Introduce the protagonist." :
-  i === sceneCount - 1 ? "Deliver the final memorable line." :
-  "Use a short line of dialogue to develop the story."}
+${scene.dialogue}
 
 ----------------------------
 
@@ -305,7 +268,7 @@ ${i === 0 ? "Introduce the protagonist." :
   }
 
   script += `FINAL NOTE:
-End with a memorable cinematic moment that leaves the audience thinking.
+End with a memorable cinematic moment.
 
 Generated with FRAMEVERSE STUDIO.`;
 
@@ -324,21 +287,6 @@ function copyScript() {
 }
 
 
-  script += "FINAL NOTE:\nEnd with a memorable cinematic moment.";
-
-  const output = document.getElementById("output");
-  output.textContent = script;
-  output.style.display = "block";
-  document.getElementById("copyButton").style.display = "inline-block";
-}
-
-function copyScript() {
-  const text = document.getElementById("output").textContent;
-
-  navigator.clipboard.writeText(text)
-    .then(() => alert("Script copied successfully!"))
-    .catch(() => alert("Please select and copy the script manually."));
-}
 </script>
 
 </body>
