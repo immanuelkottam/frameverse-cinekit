@@ -2,466 +2,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FRAMEVERSE STUDIO</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAMEVERSE STUDIO | Cinematic Story Generator</title>
+<meta name="description" content="Transform your story ideas into cinematic scripts with FRAMEVERSE STUDIO.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101010;
-      color: #f5f5f5;
-    }
-
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #333;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      color: #ff8050;
-    }
-
-    header span {
-      color: #aaa;
-      font-size: 13px;
-    }
-
-    main {
-      max-width: 850px;
-      margin: 65px auto;
-      padding: 20px;
-    }
-
-    .intro {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .intro h1 {
-      font-size: 45px;
-      margin-bottom: 12px;
-    }
-
-    .intro p { color: #aaa; }
-
-    .panel {
-      background: #1b1b1b;
-      border: 1px solid #333;
-      padding: 30px;
-      border-radius: 15px;
-    }
-
-    label {
-      display: block;
-      margin: 20px 0 10px;
-      font-weight: bold;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 14px;
-      background: #101010;
-      border: 1px solid #444;
-      border-radius: 8px;
-      color: white;
-      font-size: 15px;
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    button {
-      background: #ff8050;
-      color: #111;
-      border: none;
-      padding: 14px 22px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 22px;
-    }
-
-    button:hover { background: #ff9b73; }
-
-    #output {
-      margin-top: 30px;
-      padding: 20px;
-      background: #101010;
-      border: 1px solid #444;
-      border-radius: 10px;
-      white-space: pre-wrap;
-      line-height: 1.7;
-      display: none;
-    }
-
-    footer {
-      text-align: center;
-      color: #777;
-      padding: 35px;
-    }
-  </style>
+:root {
+  --bg:#090b10;
+  --panel:#11151e;
+  --panel2:#171d29;
+  --text:#f4f3ef;
+  --muted:#9299a8;
+  --gold:#e8b96b;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(168,112,48,.19),transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+header{
+  padding:25px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+.logo span{color:var(--gold)}
+.tag{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
+main{
+  max-width:1050px;
+  margin:65px auto;
+  padding:0 22px;
+}
+.hero{text-align:center;margin-bottom:45px}
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  margin:18px 0;
+}
+h1 span{color:var(--gold)}
+.hero p{
+  color:var(--muted);
+  max-width:570px;
+  line-height:1.8;
+  margin:auto;
+  font-size:15px;
+}
+.panel{
+  background:linear-gradient(145deg,#151a25,#0f131b);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 25px 80px rgba(0,0,0,.25);
+}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.3px;
+  margin-bottom:11px;
+}
+textarea,select{
+  width:100%;
+  background:#090d14;
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:15px;
+  font:inherit;
+  outline:none;
+}
+textarea{
+  min-height:125px;
+  resize:vertical;
+  line-height:1.6;
+}
+textarea:focus,select:focus{
+  border-color:var(--gold);
+}
+textarea::placeholder{color:#626a79}
+.fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:22px;
+}
+button{
+  cursor:pointer;
+  border:0;
+  font:inherit;
+  font-weight:700;
+  border-radius:9px;
+  transition:.2s;
+}
+.generate{
+  width:100%;
+  margin-top:25px;
+  padding:17px;
+  color:#17120b;
+  background:linear-gradient(110deg,#d9a95e,#f3d294);
+  letter-spacing:1px;
+}
+.generate:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.output{margin-top:35px;display:none}
+.output-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
+}
+.output-top h2{
+  font-family:'Playfair Display',serif;
+  margin:0;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.secondary{
+  padding:10px 14px;
+  color:var(--text);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  font-size:12px;
+}
+.secondary:hover{border-color:var(--gold)}
+.script{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#080b11;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  color:#d8dce5;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  line-height:1.9;
+}
+.note{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  margin-top:22px;
+  line-height:1.7;
+}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+@media(max-width:650px){
+  header{padding:20px}
+  .tag{display:none}
+  main{margin:42px auto}
+  .panel{padding:20px}
+  .fields{grid-template-columns:1fr}
+  .output-top{align-items:flex-start;flex-direction:column}
+  .script{padding:17px;font-size:13px}
+}
+</style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">FRAMEVERSE</div>
-  <span>AI CINEMATIC STUDIO</span>
+  <div class="logo">FRAMEVERSE <span>STUDIO</span></div>
+  <div class="tag">YOUR STORY. YOUR CINEMA.</div>
 </header>
 
 <main>
-  <section class="intro">
-    <h1>Imagine. Create. Cinematize.</h1>
-    <p>Turn your imagination into cinematic stories.</p>
+  <section class="hero">
+    <div class="eyebrow">THE ART OF STORYTELLING</div>
+    <h1>Turn Ideas Into<br><span>Cinema.</span></h1>
+    <p>
+      Every unforgettable film begins with an idea.
+      Describe yours, choose your cinematic style, and
+      transform it into a structured screenplay.
+    </p>
   </section>
 
   <section class="panel">
-    <h2>Cinematic Script Generator</h2>
-    <p>Start with an idea. Build your own story.</p>
+    <label for="idea">YOUR STORY IDEA</label>
+    <textarea id="idea" placeholder="Example: A young explorer discovers a hidden underwater kingdom and uncovers an ancient secret..."></textarea>
 
-    <label for="idea">Your Story Idea</label>
-    <textarea id="idea"
-      placeholder="Example: A lonely astronaut discovers a mysterious planet..."></textarea>
+    <div class="fields">
+      <div>
+        <label for="genre">CINEMATIC GENRE</label>
+        <select id="genre">
+          <option value="Adventure">Adventure</option>
+          <option value="Science Fiction">Science Fiction</option>
+          <option value="Mystery">Mystery</option>
+          <option value="Thriller">Thriller</option>
+          <option value="Fantasy">Fantasy</option>
+          <option value="Horror">Horror</option>
+          <option value="Drama">Drama</option>
+          <option value="Action">Action</option>
+        </select>
+      </div>
+      <div>
+        <label for="duration">VIDEO DURATION</label>
+        <select id="duration">
+          <option value="30">30 Seconds</option>
+          <option value="60" selected>60 Seconds</option>
+          <option value="90">90 Seconds</option>
+        </select>
+      </div>
+    </div>
 
-    <label for="genre">Choose Genre</label>
-    <select id="genre">
-      <option>Science Fiction</option>
-      <option>Fantasy</option>
-      <option>Drama</option>
-      <option>Mystery</option>
-      <option>Adventure</option>
-    </select>
-
-    <label for="duration">Video Duration</label>
-    <select id="duration">
-      <option value="30">30 seconds</option>
-      <option value="60">60 seconds</option>
-      <option value="90">90 seconds</option>
-    </select>
-
-    <button onclick="generateScript()">
-      Generate Cinematic Script
-    </button>
-
-    <div id="output"></div>
-
-    <button id="copyButton" onclick="copyScript()"
-      style="display:none">
-      Copy Script
+    <button class="generate" id="generateBtn" onclick="generateScript()">
+      ✦ GENERATE CINEMATIC SCRIPT
     </button>
   </section>
+
+  <section class="output" id="output">
+    <div class="output-top">
+      <h2>Your Cinematic Script</h2>
+      <div class="actions">
+        <button class="secondary" onclick="copyScript()">COPY SCRIPT</button>
+        <button class="secondary" onclick="downloadScript()">DOWNLOAD TXT</button>
+      </div>
+    </div>
+    <div class="script" id="script"></div>
+  </section>
+
+  <p class="note">
+    FRAMEVERSE STUDIO · A creative storytelling experience<br>
+    This version uses an original rule-based generator and does not require an API key.
+  </p>
 </main>
 
-<footer>
-  FRAMEVERSE STUDIO · Stories Beyond Imagination
-</footer>
+<footer>© 2026 FRAMEVERSE STUDIO · CREATE WITHOUT LIMITS</footer>
 
 <script>
-  
+const $ = id => document.getElementById(id);
+
+function clean(text) {
+  return text.trim().replace(/\s+/g, " ");
+}
+
+function sentence(text) {
+  const value = clean(text);
+  if (!value) return "";
+  return /[.!?]$/.test(value) ? value : value + ".";
+}
+
+function detectStory(idea) {
+  const s = idea.toLowerCase();
+
+  if (/underwater|ocean|sea|submarine|marine|kingdom beneath/.test(s)) {
+    return "underwater";
+  }
+  if (/robot|artificial intelligence|\bai\b|android|machine/.test(s)) {
+    return "robot";
+  }
+  if (/mars|astronaut|space|planet|galaxy|alien/.test(s)) {
+    return "space";
+  }
+  if (/detective|murder|mystery|missing|disappear/.test(s)) {
+    return "mystery";
+  }
+  if (/forest|jungle|woods|island/.test(s)) {
+    return "nature";
+  }
+  if (/time travel|time machine|future|past/.test(s)) {
+    return "time";
+  }
+  return "general";
+}
+
+function getScenes(idea, genre) {
+  const type = detectStory(idea);
+  const premise = sentence(idea);
+
+  const stories = {
+    underwater: [
+      ["THE DISCOVERY",
+       "FADE IN:\n\nEXT. OPEN OCEAN – DAY\n\nA vast blue ocean stretches beyond the horizon. Sunlight dances across the water.\n\nA lone explorer dives beneath the surface, following a strange glow.\n\nCAMERA: Slowly pushes toward a mysterious ancient structure hidden beneath the waves.\n\nSFX: A distant, haunting underwater vibration."],
+      ["THE HIDDEN WORLD",
+       "EXT. UNDERWATER KINGDOM – CONTINUOUS\n\nThe explorer passes through a colossal stone gateway. An entire kingdom appears below — glowing towers, forgotten temples and enormous statues.\n\nThe explorer stops in disbelief.\n\nEXPLORER (whispering): \"This place was never supposed to exist.\"\n\nCAMERA: Wide aerial reveal of the magnificent underwater city."],
+      ["THE ANCIENT SECRET",
+       "INT. ANCIENT TEMPLE – NIGHT\n\nAt the centre of the temple stands an ancient stone tablet. Strange symbols begin to glow as the explorer approaches.\n\nA deep voice echoes through the chamber.\n\nMYSTERIOUS VOICE: \"You have awakened what was meant to remain forgotten.\"\n\nThe symbols suddenly illuminate the entire room."],
+      ["THE REVELATION",
+       "EXT. UNDERWATER KINGDOM – FINAL MOMENT\n\nThe explorer looks toward the kingdom as the ocean begins to tremble.\n\nA gigantic shadow moves beneath the city.\n\nThe explorer slowly turns toward the darkness.\n\nCUT TO BLACK.\n\nTEXT ON SCREEN: THE SECRET WAS NEVER BURIED. IT WAS WAITING."]
+    ],
+
+    robot: [
+      ["THE BEGINNING",
+       "INT. ABANDONED LIBRARY – NIGHT\n\nDust floats through shafts of moonlight. Rows of forgotten books stretch into darkness.\n\nA small robot suddenly activates.\n\nIts eyes glow blue as it scans the room.\n\nSFX: A quiet mechanical startup sound."],
+      ["THE DISCOVERY",
+       "INT. LIBRARY – CONTINUOUS\n\nThe robot discovers a hidden message inside an ancient book.\n\nIts screen displays a strange sequence of symbols.\n\nROBOT: \"Unknown data detected. Source: classified.\"\n\nThe camera moves closer to the mysterious message."],
+      ["THE TRUTH",
+       "INT. SECRET ARCHIVE – NIGHT\n\nBehind a concealed door lies a room filled with photographs of the world before its disappearance.\n\nThe robot processes the information.\n\nROBOT: \"I remember this place.\"\n\nA forgotten memory begins to return."],
+      ["THE FINAL REVELATION",
+       "INT. LIBRARY – FINAL MOMENT\n\nThe robot discovers one final photograph.\n\nIt shows the robot standing beside the person who originally created it.\n\nThe robot looks at its reflection.\n\nROBOT: \"I was never just a machine.\"\n\nCUT TO BLACK."]
+    ],
+
+    space: [
+      ["THE SIGNAL",
+       "EXT. MARS – DAY\n\nA vast red desert stretches beneath a distant sun.\n\nAn astronaut walks alone across the surface when a strange signal interrupts the silence.\n\nSFX: Radio static followed by three mysterious tones.\n\nASTRONAUT: \"Mission control, do you copy?\""],
+      ["THE DISCOVERY",
+       "EXT. MARS – CONTINUOUS\n\nThe astronaut follows the signal toward a partially buried structure.\n\nA strange light flickers beneath the sand.\n\nCAMERA: Slowly reveals an enormous artificial doorway."],
+      ["THE MESSAGE",
+       "INT. ANCIENT STRUCTURE – MOMENTS LATER\n\nThe astronaut enters. Symbols illuminate the walls.\n\nA voice emerges from the darkness.\n\nUNKNOWN VOICE: \"You finally came back.\"\n\nThe astronaut freezes."],
+      ["THE REVELATION",
+       "EXT. MARS – FINAL MOMENT\n\nThe astronaut looks toward the distant horizon.\n\nSomething enormous begins rising from beneath the surface.\n\nRADIO: \"We have been waiting for you.\"\n\nCUT TO BLACK."]
+    ],
+
+    mystery: [
+      ["THE CLUE",
+       "EXT. EMPTY STREET – NIGHT\n\nRain falls across a deserted street. A detective discovers an object that should not exist.\n\nCAMERA: Close-up on the mysterious evidence.\n\nDETECTIVE: \"Someone wanted me to find this.\""],
+      ["THE INVESTIGATION",
+       "INT. ABANDONED BUILDING – NIGHT\n\nThe detective follows a trail of clues through a silent building.\n\nA door slowly opens by itself.\n\nSFX: A distant metallic echo."],
+      ["THE CONNECTION",
+       "INT. HIDDEN ROOM – NIGHT\n\nThe detective discovers a wall covered in photographs.\n\nOne photograph shows the detective standing in the same room.\n\nDETECTIVE: \"How is this possible?\""],
+      ["THE TWIST",
+       "INT. HIDDEN ROOM – FINAL MOMENT\n\nA phone begins ringing on the table.\n\nThe detective answers.\n\nUNKNOWN VOICE: \"You were never investigating this case. You were part of it.\"\n\nCUT TO BLACK."]
+    ],
+
+    nature: [
+      ["INTO THE UNKNOWN",
+       "EXT. REMOTE WILDERNESS – DAY\n\nA lone traveller moves through a vast wilderness.\n\nThe trees become denser. The familiar sounds of nature slowly disappear.\n\nCAMERA: Tracks the traveller from behind."],
+      ["THE DISCOVERY",
+       "EXT. HIDDEN CLEARING – DAY\n\nThe traveller discovers an unusual structure surrounded by ancient trees.\n\nSymbols cover its surface.\n\nA faint light appears from within."],
+      ["THE SECRET",
+       "INT. ANCIENT STRUCTURE – DUSK\n\nInside, the traveller discovers evidence of a forgotten civilization.\n\nA strange symbol begins glowing on the wall.\n\nThe ground trembles."],
+      ["THE END",
+       "EXT. WILDERNESS – SUNSET\n\nThe traveller emerges from the structure.\n\nThe entire forest seems different now.\n\nA mysterious light appears in the distance.\n\nCUT TO BLACK."]
+    ],
+
+    time: [
+      ["THE EXPERIMENT",
+       "INT. SECRET LABORATORY – NIGHT\n\nA scientist stands before an experimental machine.\n\nA clock ticks loudly in the silence.\n\nThe machine suddenly activates.\n\nSFX: A powerful electrical pulse."],
+      ["THE JOURNEY",
+       "INT. UNKNOWN LOCATION – CONTINUOUS\n\nThe scientist opens their eyes in a world that looks familiar but strangely different.\n\nA newspaper reveals an impossible date."],
+      ["THE WARNING",
+       "EXT. CITY STREET – EVENING\n\nA stranger approaches the scientist.\n\nSTRANGER: \"You were never supposed to come here.\"\n\nThe scientist realizes something has gone terribly wrong."],
+      ["THE TWIST",
+       "INT. LABORATORY – FINAL MOMENT\n\nThe machine activates again.\n\nThe scientist sees a message on its screen:\n\nDESTINATION: THE BEGINNING.\n\nCUT TO BLACK."]
+    ],
+
+    general: [
+      ["THE BEGINNING",
+       "FADE IN:\n\nEXT. UNKNOWN LOCATION – DAY\n\nA cinematic wide shot establishes the world of the story.\n\nThe protagonist begins a journey that will change everything.\n\nCAMERA: Slowly pushes toward the central character."],
+      ["THE DISCOVERY",
+       "EXT. NEW LOCATION – CONTINUOUS\n\nThe protagonist encounters an unexpected discovery connected to the central mystery.\n\nA strange detail catches their attention.\n\nThe atmosphere changes."],
+      ["THE CONFLICT",
+       "INT. UNKNOWN LOCATION – NIGHT\n\nThe protagonist begins to understand that the discovery is more important than it first appeared.\n\nA new obstacle stands in the way.\n\nSFX: A rising cinematic score."],
+      ["THE FINAL REVELATION",
+       "EXT. FINAL LOCATION – NIGHT\n\nThe protagonist faces the consequences of the discovery.\n\nOne final piece of information changes everything.\n\nThe screen slowly fades to black.\n\nCUT TO BLACK."]
+    ]
+  };
+
+  return stories[type];
+}
+
+function buildScript(idea, genre, duration) {
+  const scenes = getScenes(idea, genre);
+  const total = Number(duration);
+  const sceneCount = scenes.length;
+  const base = Math.floor(total / sceneCount);
+  const remainder = total % sceneCount;
+
+  let result = "";
+  result += "FRAMEVERSE STUDIO\n";
+  result += "CINEMATIC SCREENPLAY\n";
+  result += "========================================\n\n";
+  result += "GENRE: " + genre.toUpperCase() + "\n";
+  result += "DURATION: " + total + " SECONDS\n\n";
+  result += "STORY PREMISE:\n" + sentence(idea) + "\n\n";
+  result += "========================================\n\n";
+
+  scenes.forEach((scene, index) => {
+    const seconds = base + (index < remainder ? 1 : 0);
+    result += "SCENE " + (index + 1) + ": " + scene[0] + "\n";
+    result += "DURATION: " + seconds + " SECONDS\n\n";
+    result += scene[1] + "\n\n";
+    result += "----------------------------------------\n\n";
+  });
+
+  result += "END OF SCREENPLAY\n";
+  result += "CREATED WITH FRAMEVERSE STUDIO";
+
+  return result;
+}
 
 function generateScript() {
-  const idea = document.getElementById("idea").value.trim();
-  const genre = document.getElementById("genre").value;
-  const totalDuration = Number(
-    document.getElementById("duration").value
-  );
-
-  const output = document.getElementById("output");
-  const copyButton = document.getElementById("copyButton");
+  const idea = clean($("idea").value);
+  const genre = $("genre").value;
+  const duration = $("duration").value;
 
   if (!idea) {
-    alert("Please enter a story idea first!");
+    alert("Please enter your story idea first.");
+    $("idea").focus();
     return;
   }
 
-  const text = idea.toLowerCase();
-
-  function has(...words) {
-    return words.some(word => text.includes(word));
+  if (idea.length < 10) {
+    alert("Please describe your story in a little more detail.");
+    $("idea").focus();
+    return;
   }
 
-  function getSubject() {
-    if (has("robot", "android")) return "Robot";
-    if (has("astronaut")) return "Astronaut";
-    if (has("detective")) return "Detective";
-    if (has("scientist")) return "Scientist";
-    if (has("explorer")) return "Explorer";
-    if (has("traveller", "traveler")) return "Traveller";
-    if (has("child", "boy", "girl")) return "Child";
-    return "Protagonist";
+  const btn = $("generateBtn");
+  btn.textContent = "✦ CREATING YOUR SCRIPT...";
+
+  try {
+    const result = buildScript(idea, genre, duration);
+    $("script").textContent = result;
+    $("output").style.display = "block";
+    $("output").scrollIntoView({behavior:"smooth",block:"start"});
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong. Please try again.");
+  } finally {
+    btn.textContent = "✦ GENERATE CINEMATIC SCRIPT";
   }
-
-  const subject = getSubject();
-
-  let scenes = [];
-
-  // STORY 1: ASTRONAUT ON MARS
-  if (
-    has("mars") &&
-    has("astronaut") &&
-    (has("signal") || has("city"))
-  ) {
-    scenes = [
-      {
-        name: "THE SILENT CITY",
-        visual:
-          "A lone astronaut walks through the ruins of an abandoned Martian city. Red dust sweeps across empty streets. Enormous buildings disappear into the distant haze.",
-        camera:
-          "Extreme wide establishing shot, slowly pushing toward the astronaut.",
-        lighting:
-          "Deep red atmospheric light, long shadows and dusty highlights.",
-        narration:
-          "Thirty years after humanity abandoned Mars, one explorer discovered a city that shouldn't exist.",
-        dialogue:
-          "Mission Control... I'm not alone here."
-      },
-      {
-        name: "THE SIGNAL",
-        visual:
-          "Inside a ruined control room, an ancient terminal suddenly activates. A blue signal pulses across its screen. A message appears: WELCOME BACK.",
-        camera:
-          "Tracking shot through the doorway, ending with an extreme close-up of the screen.",
-        lighting:
-          "Cold blue light from the terminal against the dark, dusty room.",
-        narration:
-          "Buried beneath the dust, a signal had been waiting for someone to hear it.",
-        dialogue:
-          "Who sent this?"
-      },
-      {
-        name: "THE REVELATION",
-        visual:
-          "The terminal displays a live transmission of the astronaut standing in the same room. The transmission is dated one hundred years in the future. A shadow moves behind the astronaut.",
-        camera:
-          "Slow zoom toward the screen, followed by a close-up as the astronaut turns around.",
-        lighting:
-          "Flickering blue light and deep cinematic shadows.",
-        narration:
-          "Then the astronaut realized the signal wasn't coming from the past. It was coming from what happened next.",
-        dialogue:
-          "That's... me."
-      }
-    ];
-  }
-
-  // STORY 2: THE ROBOT AND THE LIBRARY
-  else if (
-    has("robot", "android") &&
-    has("library", "book", "books")
-  ) {
-    scenes = [
-      {
-        name: "THE FORGOTTEN LIBRARY",
-        visual:
-          "In a futuristic city abandoned by humanity, a lonely robot discovers an enormous library hidden beneath a ruined building. Dust covers thousands of forgotten books. The robot carefully picks up an old book.",
-        camera:
-          "Wide cinematic shot of the library, followed by a slow tracking shot toward the robot.",
-        lighting:
-          "Soft golden sunlight entering through broken windows, illuminating floating dust.",
-        narration:
-          "Long after humanity disappeared, one forgotten machine discovered something humans had left behind.",
-        dialogue:
-          "What are these strange objects?"
-      },
-      {
-        name: "THE FIRST FEELING",
-        visual:
-          "The robot opens an old book filled with photographs and handwritten memories. It discovers a photograph of a family smiling together. Its mechanical hand gently touches the page. For the first time, its face display changes into a warm expression.",
-        camera:
-          "Extreme close-up of the photograph, transitioning to the robot's face display.",
-        lighting:
-          "Warm golden highlights contrasting with the cold blue glow of the robot.",
-        narration:
-          "Among the forgotten pages, the machine discovered something its creators had never taught it.",
-        dialogue:
-          "Why does this memory make me feel different?"
-      },
-      {
-        name: "THE LAST HUMAN MESSAGE",
-        visual:
-          "A hidden compartment inside the book opens. A small recording device activates and displays a message from the last human: 'If you are watching this, remember that being human was never about being perfect. It was about feeling.' The robot quietly watches as the recording ends.",
-        camera:
-          "Slow push toward the recording, followed by a close-up of the robot's illuminated eyes.",
-        lighting:
-          "Gentle warm light from the recording device fills the dark library.",
-        narration:
-          "The last human had left behind more than a message. They had left behind a reason to feel.",
-        dialogue:
-          "I think... I understand now."
-      }
-    ];
-  }
-
-  // STORY 3: GENERAL STORY FALLBACK
-  else {
-    let setting = "a mysterious world";
-    let discovery = "an unexpected discovery";
-    let object = "a mysterious object";
-
-    if (has("forest", "woods")) {
-      setting = "a vast mysterious forest";
-    } else if (has("ocean", "underwater", "sea")) {
-      setting = "the unexplored depths of the ocean";
-    } else if (has("city", "town")) {
-      setting = "an extraordinary city";
-    } else if (has("space", "planet", "galaxy")) {
-      setting = "the vastness of outer space";
-    } else if (has("school", "classroom")) {
-      setting = "an unusual school";
-    } else if (has("castle", "kingdom")) {
-      setting = "an ancient kingdom";
-    } else if (has("library", "book", "books")) {
-      setting = "an abandoned library";
-    }
-
-    if (has("signal")) {
-      discovery = "a mysterious signal";
-      object = "a strange transmission";
-    } else if (has("message", "letter")) {
-      discovery = "a mysterious message";
-      object = "an old letter";
-    } else if (has("door")) {
-      discovery = "a mysterious hidden door";
-      object = "a strange doorway";
-    } else if (has("treasure")) {
-      discovery = "a forgotten treasure";
-      object = "a hidden treasure";
-    } else if (has("disappear", "missing")) {
-      discovery = "a mysterious disappearance";
-      object = "a missing person's photograph";
-    }
-
-    scenes = [
-      {
-        name: "THE WORLD",
-        visual:
-          `Introduce the ${subject.toLowerCase()} in ${setting}. Show the character exploring the environment and noticing something unusual. ${idea}`,
-        camera:
-          "Wide establishing shot followed by a slow cinematic push-in.",
-        lighting:
-          "Atmospheric lighting that establishes the mood of the story.",
-        narration:
-          `In ${setting}, an ordinary journey was about to become extraordinary.`,
-        dialogue:
-          "I have a feeling something is waiting for me."
-      },
-      {
-        name: "THE DISCOVERY",
-        visual:
-          `The ${subject.toLowerCase()} discovers ${discovery}. Show the character approaching ${object}, examining it and reacting to what they find. Make the discovery the visual centre of the scene.`,
-        camera:
-          "Slow tracking shot followed by an extreme close-up of the discovery.",
-        lighting:
-          "Focused highlights around the discovery with dramatic shadows.",
-        narration:
-          `What the ${subject.toLowerCase()} found would change everything.`,
-        dialogue:
-          "This changes everything."
-      },
-      {
-        name: "THE REVELATION",
-        visual:
-          `The ${subject.toLowerCase()} uncovers a hidden connection between ${discovery} and the original mystery. Reveal a new piece of information and end with a memorable visual twist connected to the story: ${idea}`,
-        camera:
-          "Slow dramatic push-in followed by a cinematic final wide shot.",
-        lighting:
-          "Dramatic low-key lighting with a striking final highlight.",
-        narration:
-          "But the discovery was only the beginning of a much greater mystery.",
-        dialogue:
-          "I never expected this..."
-      }
-    ];
-  }
-
-  const baseDuration = Math.floor(
-    totalDuration / scenes.length
-  );
-
-  const remainder = totalDuration % scenes.length;
-
-  let script = `FRAMEVERSE STUDIO
-CINEMATIC STORY SCRIPT
-
-STORY IDEA:
-${idea}
-
-GENRE: ${genre}
-DURATION: ${totalDuration} seconds
-
-`;
-
-  scenes.forEach((scene, index) => {
-    const seconds =
-      baseDuration + (index < remainder ? 1 : 0);
-
-    script += `SCENE ${index + 1}: ${scene.name}
-
-VISUAL:
-${scene.visual}
-
-CAMERA:
-${scene.camera}
-
-LIGHTING:
-${scene.lighting}
-
-DURATION: ${seconds} seconds
-
-NARRATION:
-${scene.narration}
-
-DIALOGUE:
-${subject}: ${scene.dialogue}
-
-----------------------------
-
-`;
-  });
-
-  script += `FINAL NOTE:
-End with a memorable cinematic moment.
-
-Generated with FRAMEVERSE STUDIO.`;
-
-  output.textContent = script;
-  output.style.display = "block";
-  copyButton.style.display = "inline-block";
 }
 
+async function copyScript() {
+  const text = $("script").textContent;
+  if (!text) return;
 
-
-
-function copyScript() {
-  const output = document.getElementById("output");
-
-  navigator.clipboard.writeText(output.textContent)
-    .then(() => {
-      const copyButton = document.getElementById("copyButton");
-      copyButton.textContent = "Copied!";
-
-      setTimeout(() => {
-        copyButton.textContent = "Copy Script";
-      }, 1500);
-    })
-    .catch(() => {
-      alert("Copy failed. Please select and copy the script manually.");
-    });
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Script copied successfully!");
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("Script copied!");
+  }
 }
 
+function downloadScript() {
+  const text = $("script").textContent;
+  if (!text) return;
 
+  const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "frameverse-cinematic-script.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+$("idea").addEventListener("keydown", function(event) {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    generateScript();
+  }
+});
 </script>
-
 </body>
 </html>
