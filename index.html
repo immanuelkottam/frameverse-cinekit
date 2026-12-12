@@ -173,127 +173,222 @@
 function generateScript() {
   const idea = document.getElementById("idea").value.trim();
   const genre = document.getElementById("genre").value;
-  const durationInput = document.getElementById("duration").value;
+  const totalDuration = Number(
+    document.getElementById("duration").value
+  );
+
   const output = document.getElementById("output");
   const copyButton = document.getElementById("copyButton");
 
   if (!idea) {
-    output.textContent = "Please enter a story idea first.";
-    output.style.display = "block";
-    copyButton.style.display = "none";
+    alert("Please enter a story idea first!");
     return;
   }
 
-  const durationMatch = durationInput.match(/\d+/);
-  const totalDuration = durationMatch
-    ? parseInt(durationMatch[0], 10)
-    : 30;
+  const text = idea.toLowerCase();
 
-  const words = idea
-    .replace(/[^\w\s'-]/g, "")
-    .split(/\s+/)
-    .filter(Boolean);
-
-  const lowerIdea = idea.toLowerCase();
+  function has(...words) {
+    return words.some(word => text.includes(word));
+  }
 
   function getSubject() {
-    const subjects = [
-      "astronaut", "detective", "scientist", "soldier",
-      "explorer", "traveler", "robot", "child",
-      "stranger", "protagonist"
-    ];
-
-    return subjects.find(word => lowerIdea.includes(word))
-      || "protagonist";
-  }
-
-  function getSetting() {
-    if (lowerIdea.includes("mars")) return "the red planet of Mars";
-    if (lowerIdea.includes("space")) return "the vast darkness of space";
-    if (lowerIdea.includes("forest")) return "a mysterious forest";
-    if (lowerIdea.includes("city")) return "an abandoned city";
-    if (lowerIdea.includes("ocean")) return "the depths of the ocean";
-    if (lowerIdea.includes("school")) return "an ordinary school";
-    return "a world shaped by the story";
-  }
-
-  function getMystery() {
-    if (lowerIdea.includes("signal")) return "a mysterious signal";
-    if (lowerIdea.includes("message")) return "an unexplained message";
-    if (lowerIdea.includes("door")) return "a door that should not exist";
-    if (lowerIdea.includes("secret")) return "a hidden secret";
-    if (lowerIdea.includes("disappear")) return "a sudden disappearance";
-    return "something that changes everything";
+    if (has("robot", "android")) return "Robot";
+    if (has("astronaut")) return "Astronaut";
+    if (has("detective")) return "Detective";
+    if (has("scientist")) return "Scientist";
+    if (has("explorer")) return "Explorer";
+    if (has("traveller", "traveler")) return "Traveller";
+    if (has("child", "boy", "girl")) return "Child";
+    return "Protagonist";
   }
 
   const subject = getSubject();
-  const setting = getSetting();
-  const mystery = getMystery();
 
-  const isMarsStory =
-    lowerIdea.includes("mars") &&
-    lowerIdea.includes("astronaut") &&
-    (lowerIdea.includes("signal") || lowerIdea.includes("city"));
+  let scenes = [];
 
-  let scenes;
-
-  if (isMarsStory) {
+  // STORY 1: ASTRONAUT ON MARS
+  if (
+    has("mars") &&
+    has("astronaut") &&
+    (has("signal") || has("city"))
+  ) {
     scenes = [
       {
         name: "THE SILENT CITY",
-        visual: "A lone astronaut walks through the ruins of an abandoned Martian city. Red dust sweeps across empty streets. Enormous buildings disappear into the distant haze.",
-        camera: "Extreme wide establishing shot, slowly pushing toward the astronaut.",
-        lighting: "Deep red atmospheric light, long shadows and dusty highlights.",
-        narration: "Thirty years after humanity abandoned Mars, one explorer discovered a city that shouldn't exist.",
-        dialogue: "Mission Control... I'm not alone here."
+        visual:
+          "A lone astronaut walks through the ruins of an abandoned Martian city. Red dust sweeps across empty streets. Enormous buildings disappear into the distant haze.",
+        camera:
+          "Extreme wide establishing shot, slowly pushing toward the astronaut.",
+        lighting:
+          "Deep red atmospheric light, long shadows and dusty highlights.",
+        narration:
+          "Thirty years after humanity abandoned Mars, one explorer discovered a city that shouldn't exist.",
+        dialogue:
+          "Mission Control... I'm not alone here."
       },
       {
         name: "THE SIGNAL",
-        visual: "Inside a ruined control room, an ancient terminal suddenly activates. A blue signal pulses across its screen. A message appears: WELCOME BACK.",
-        camera: "Tracking shot through the doorway, ending with an extreme close-up of the screen.",
-        lighting: "Cold blue light from the terminal against the dark, dusty room.",
-        narration: "Buried beneath the dust, a signal had been waiting for someone to hear it.",
-        dialogue: "Who sent this?"
+        visual:
+          "Inside a ruined control room, an ancient terminal suddenly activates. A blue signal pulses across its screen. A message appears: WELCOME BACK.",
+        camera:
+          "Tracking shot through the doorway, ending with an extreme close-up of the screen.",
+        lighting:
+          "Cold blue light from the terminal against the dark, dusty room.",
+        narration:
+          "Buried beneath the dust, a signal had been waiting for someone to hear it.",
+        dialogue:
+          "Who sent this?"
       },
       {
         name: "THE REVELATION",
-        visual: "The terminal displays a live transmission of the astronaut standing in the same room. The transmission is dated one hundred years in the future. A shadow moves behind the astronaut.",
-        camera: "Slow zoom toward the screen, followed by a close-up as the astronaut turns around.",
-        lighting: "Flickering blue light and deep cinematic shadows.",
-        narration: "Then the astronaut realized the signal wasn't coming from the past. It was coming from what happened next.",
-        dialogue: "That's... me."
-      }
-    ];
-  } else {
-    scenes = [
-      {
-        name: "THE BEGINNING",
-        visual: `Establish ${setting}. Introduce the ${subject} alone in the environment. Show the surroundings, atmosphere and the first hint that something is unusual.`,
-        camera: "Wide establishing shot, slowly moving toward the protagonist.",
-        lighting: "Atmospheric lighting with carefully placed highlights and shadows.",
-        narration: `Everything seemed ordinary in ${setting}, until the day that changed everything.`,
-        dialogue: "Something doesn't feel right."
-      },
-      {
-        name: "THE DISCOVERY",
-        visual: `The ${subject} follows clues and discovers ${mystery}. Show the discovery clearly through the character's actions and reactions.`,
-        camera: "Slow tracking shot, followed by a close-up of the discovery.",
-        lighting: "Focused highlights and dramatic contrast around the discovery.",
-        narration: `What seemed impossible was suddenly right in front of them.`,
-        dialogue: "Wait... what is that?"
-      },
-      {
-        name: "THE FINAL REVELATION",
-        visual: `The discovery changes everything. The ${subject} notices one final detail that reveals the true importance of ${mystery}. End on a striking visual cliffhanger.`,
-        camera: "Slow dramatic push-in, ending on a close-up of the protagonist's reaction.",
-        lighting: "Low-key cinematic lighting with a dramatic final highlight.",
-        narration: "But the greatest mystery was still waiting to be revealed.",
-        dialogue: "This is only the beginning..."
+        visual:
+          "The terminal displays a live transmission of the astronaut standing in the same room. The transmission is dated one hundred years in the future. A shadow moves behind the astronaut.",
+        camera:
+          "Slow zoom toward the screen, followed by a close-up as the astronaut turns around.",
+        lighting:
+          "Flickering blue light and deep cinematic shadows.",
+        narration:
+          "Then the astronaut realized the signal wasn't coming from the past. It was coming from what happened next.",
+        dialogue:
+          "That's... me."
       }
     ];
   }
 
-  const baseTime = Math.floor(totalDuration / scenes.length);
+  // STORY 2: THE ROBOT AND THE LIBRARY
+  else if (
+    has("robot", "android") &&
+    has("library", "book", "books")
+  ) {
+    scenes = [
+      {
+        name: "THE FORGOTTEN LIBRARY",
+        visual:
+          "In a futuristic city abandoned by humanity, a lonely robot discovers an enormous library hidden beneath a ruined building. Dust covers thousands of forgotten books. The robot carefully picks up an old book.",
+        camera:
+          "Wide cinematic shot of the library, followed by a slow tracking shot toward the robot.",
+        lighting:
+          "Soft golden sunlight entering through broken windows, illuminating floating dust.",
+        narration:
+          "Long after humanity disappeared, one forgotten machine discovered something humans had left behind.",
+        dialogue:
+          "What are these strange objects?"
+      },
+      {
+        name: "THE FIRST FEELING",
+        visual:
+          "The robot opens an old book filled with photographs and handwritten memories. It discovers a photograph of a family smiling together. Its mechanical hand gently touches the page. For the first time, its face display changes into a warm expression.",
+        camera:
+          "Extreme close-up of the photograph, transitioning to the robot's face display.",
+        lighting:
+          "Warm golden highlights contrasting with the cold blue glow of the robot.",
+        narration:
+          "Among the forgotten pages, the machine discovered something its creators had never taught it.",
+        dialogue:
+          "Why does this memory make me feel different?"
+      },
+      {
+        name: "THE LAST HUMAN MESSAGE",
+        visual:
+          "A hidden compartment inside the book opens. A small recording device activates and displays a message from the last human: 'If you are watching this, remember that being human was never about being perfect. It was about feeling.' The robot quietly watches as the recording ends.",
+        camera:
+          "Slow push toward the recording, followed by a close-up of the robot's illuminated eyes.",
+        lighting:
+          "Gentle warm light from the recording device fills the dark library.",
+        narration:
+          "The last human had left behind more than a message. They had left behind a reason to feel.",
+        dialogue:
+          "I think... I understand now."
+      }
+    ];
+  }
+
+  // STORY 3: GENERAL STORY FALLBACK
+  else {
+    let setting = "a mysterious world";
+    let discovery = "an unexpected discovery";
+    let object = "a mysterious object";
+
+    if (has("forest", "woods")) {
+      setting = "a vast mysterious forest";
+    } else if (has("ocean", "underwater", "sea")) {
+      setting = "the unexplored depths of the ocean";
+    } else if (has("city", "town")) {
+      setting = "an extraordinary city";
+    } else if (has("space", "planet", "galaxy")) {
+      setting = "the vastness of outer space";
+    } else if (has("school", "classroom")) {
+      setting = "an unusual school";
+    } else if (has("castle", "kingdom")) {
+      setting = "an ancient kingdom";
+    } else if (has("library", "book", "books")) {
+      setting = "an abandoned library";
+    }
+
+    if (has("signal")) {
+      discovery = "a mysterious signal";
+      object = "a strange transmission";
+    } else if (has("message", "letter")) {
+      discovery = "a mysterious message";
+      object = "an old letter";
+    } else if (has("door")) {
+      discovery = "a mysterious hidden door";
+      object = "a strange doorway";
+    } else if (has("treasure")) {
+      discovery = "a forgotten treasure";
+      object = "a hidden treasure";
+    } else if (has("disappear", "missing")) {
+      discovery = "a mysterious disappearance";
+      object = "a missing person's photograph";
+    }
+
+    scenes = [
+      {
+        name: "THE WORLD",
+        visual:
+          `Introduce the ${subject.toLowerCase()} in ${setting}. Show the character exploring the environment and noticing something unusual. ${idea}`,
+        camera:
+          "Wide establishing shot followed by a slow cinematic push-in.",
+        lighting:
+          "Atmospheric lighting that establishes the mood of the story.",
+        narration:
+          `In ${setting}, an ordinary journey was about to become extraordinary.`,
+        dialogue:
+          "I have a feeling something is waiting for me."
+      },
+      {
+        name: "THE DISCOVERY",
+        visual:
+          `The ${subject.toLowerCase()} discovers ${discovery}. Show the character approaching ${object}, examining it and reacting to what they find. Make the discovery the visual centre of the scene.`,
+        camera:
+          "Slow tracking shot followed by an extreme close-up of the discovery.",
+        lighting:
+          "Focused highlights around the discovery with dramatic shadows.",
+        narration:
+          `What the ${subject.toLowerCase()} found would change everything.`,
+        dialogue:
+          "This changes everything."
+      },
+      {
+        name: "THE REVELATION",
+        visual:
+          `The ${subject.toLowerCase()} uncovers a hidden connection between ${discovery} and the original mystery. Reveal a new piece of information and end with a memorable visual twist connected to the story: ${idea}`,
+        camera:
+          "Slow dramatic push-in followed by a cinematic final wide shot.",
+        lighting:
+          "Dramatic low-key lighting with a striking final highlight.",
+        narration:
+          "But the discovery was only the beginning of a much greater mystery.",
+        dialogue:
+          "I never expected this..."
+      }
+    ];
+  }
+
+  const baseDuration = Math.floor(
+    totalDuration / scenes.length
+  );
+
   const remainder = totalDuration % scenes.length;
 
   let script = `FRAMEVERSE STUDIO
@@ -308,7 +403,8 @@ DURATION: ${totalDuration} seconds
 `;
 
   scenes.forEach((scene, index) => {
-    const sceneDuration = baseTime + (index < remainder ? 1 : 0);
+    const seconds =
+      baseDuration + (index < remainder ? 1 : 0);
 
     script += `SCENE ${index + 1}: ${scene.name}
 
@@ -321,13 +417,13 @@ ${scene.camera}
 LIGHTING:
 ${scene.lighting}
 
-DURATION: ${sceneDuration} seconds
+DURATION: ${seconds} seconds
 
 NARRATION:
 ${scene.narration}
 
 DIALOGUE:
-${subject.charAt(0).toUpperCase() + subject.slice(1)}: ${scene.dialogue}
+${subject}: ${scene.dialogue}
 
 ----------------------------
 
@@ -343,6 +439,9 @@ Generated with FRAMEVERSE STUDIO.`;
   output.style.display = "block";
   copyButton.style.display = "inline-block";
 }
+
+
+
 
 function copyScript() {
   const output = document.getElementById("output");
