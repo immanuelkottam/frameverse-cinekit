@@ -169,64 +169,132 @@
 
 <script>
   
+
 function generateScript() {
   const idea = document.getElementById("idea").value.trim();
   const genre = document.getElementById("genre").value;
-  const duration = Number(document.getElementById("duration").value);
+  const durationInput = document.getElementById("duration").value;
+  const output = document.getElementById("output");
+  const copyButton = document.getElementById("copyButton");
 
   if (!idea) {
-    alert("Please enter a story idea first!");
+    output.textContent = "Please enter a story idea first.";
+    output.style.display = "block";
+    copyButton.style.display = "none";
     return;
   }
 
-  const sceneCount = duration === 30 ? 3 :
-                     duration === 60 ? 4 : 5;
+  const durationMatch = durationInput.match(/\d+/);
+  const totalDuration = durationMatch
+    ? parseInt(durationMatch[0], 10)
+    : 30;
 
-  const baseDuration = Math.floor(duration / sceneCount);
-  const remainder = duration % sceneCount;
+  const words = idea
+    .replace(/[^\w\s'-]/g, "")
+    .split(/\s+/)
+    .filter(Boolean);
 
-  const scenes = [
-    {
-      title: "The Opening",
-      visual: `Establish the world: ${idea}. Show the protagonist alone in the environment. Reveal the location through atmospheric details and a striking opening image.`,
-      camera: "Wide establishing shot, slowly pushing toward the protagonist.",
-      lighting: "Atmospheric lighting, deep shadows and subtle highlights.",
-      narration: "In a world where nobody expected anything extraordinary, one discovery was about to change everything.",
-      dialogue: "Protagonist: Something feels different today."
-    },
-    {
-      title: "The Discovery",
-      visual: `The protagonist explores the environment connected to ${idea}. A mysterious detail catches their attention. Show the discovery clearly through visual storytelling.`,
-      camera: "Slow tracking shot followed by an extreme close-up.",
-      lighting: "Focused highlights with dramatic contrast.",
-      narration: "Then, hidden among the silence, something unexpected appeared.",
-      dialogue: "Protagonist: Wait... what is that?"
-    },
-    {
-      title: "The Conflict",
-      visual: `The discovery becomes a serious challenge. Show the protagonist reacting to the unexpected situation described in ${idea}. Build suspense with environmental movement and changing expressions.`,
-      camera: "Dynamic camera movement followed by a dramatic close-up.",
-      lighting: "Low-key lighting with strong cinematic shadows.",
-      narration: "What began as a simple discovery had become something much bigger.",
-      dialogue: "Protagonist: I have to find out what's happening."
-    },
-    {
-      title: "The Turning Point",
-      visual: `The protagonist makes a crucial decision. Reveal a new clue connected to ${idea}, changing the audience's understanding of the situation.`,
-      camera: "Slow-motion close-up transitioning into a sweeping wide shot.",
-      lighting: "Directional lighting with atmospheric highlights.",
-      narration: "Suddenly, the truth became impossible to ignore.",
-      dialogue: "Protagonist: Now I understand."
-    },
-    {
-      title: "The Ending",
-      visual: `Conclude the story of ${idea} with a powerful cinematic reveal. Show the protagonist facing the consequences of the journey. End with a memorable visual moment.`,
-      camera: "Epic wide shot with a slow cinematic pull-back.",
-      lighting: "Beautiful atmospheric lighting with a dramatic final highlight.",
-      narration: "And just when everything seemed over, a new mystery began.",
-      dialogue: "Protagonist: This is only the beginning."
-    }
-  ];
+  const lowerIdea = idea.toLowerCase();
+
+  function getSubject() {
+    const subjects = [
+      "astronaut", "detective", "scientist", "soldier",
+      "explorer", "traveler", "robot", "child",
+      "stranger", "protagonist"
+    ];
+
+    return subjects.find(word => lowerIdea.includes(word))
+      || "protagonist";
+  }
+
+  function getSetting() {
+    if (lowerIdea.includes("mars")) return "the red planet of Mars";
+    if (lowerIdea.includes("space")) return "the vast darkness of space";
+    if (lowerIdea.includes("forest")) return "a mysterious forest";
+    if (lowerIdea.includes("city")) return "an abandoned city";
+    if (lowerIdea.includes("ocean")) return "the depths of the ocean";
+    if (lowerIdea.includes("school")) return "an ordinary school";
+    return "a world shaped by the story";
+  }
+
+  function getMystery() {
+    if (lowerIdea.includes("signal")) return "a mysterious signal";
+    if (lowerIdea.includes("message")) return "an unexplained message";
+    if (lowerIdea.includes("door")) return "a door that should not exist";
+    if (lowerIdea.includes("secret")) return "a hidden secret";
+    if (lowerIdea.includes("disappear")) return "a sudden disappearance";
+    return "something that changes everything";
+  }
+
+  const subject = getSubject();
+  const setting = getSetting();
+  const mystery = getMystery();
+
+  const isMarsStory =
+    lowerIdea.includes("mars") &&
+    lowerIdea.includes("astronaut") &&
+    (lowerIdea.includes("signal") || lowerIdea.includes("city"));
+
+  let scenes;
+
+  if (isMarsStory) {
+    scenes = [
+      {
+        name: "THE SILENT CITY",
+        visual: "A lone astronaut walks through the ruins of an abandoned Martian city. Red dust sweeps across empty streets. Enormous buildings disappear into the distant haze.",
+        camera: "Extreme wide establishing shot, slowly pushing toward the astronaut.",
+        lighting: "Deep red atmospheric light, long shadows and dusty highlights.",
+        narration: "Thirty years after humanity abandoned Mars, one explorer discovered a city that shouldn't exist.",
+        dialogue: "Mission Control... I'm not alone here."
+      },
+      {
+        name: "THE SIGNAL",
+        visual: "Inside a ruined control room, an ancient terminal suddenly activates. A blue signal pulses across its screen. A message appears: WELCOME BACK.",
+        camera: "Tracking shot through the doorway, ending with an extreme close-up of the screen.",
+        lighting: "Cold blue light from the terminal against the dark, dusty room.",
+        narration: "Buried beneath the dust, a signal had been waiting for someone to hear it.",
+        dialogue: "Who sent this?"
+      },
+      {
+        name: "THE REVELATION",
+        visual: "The terminal displays a live transmission of the astronaut standing in the same room. The transmission is dated one hundred years in the future. A shadow moves behind the astronaut.",
+        camera: "Slow zoom toward the screen, followed by a close-up as the astronaut turns around.",
+        lighting: "Flickering blue light and deep cinematic shadows.",
+        narration: "Then the astronaut realized the signal wasn't coming from the past. It was coming from what happened next.",
+        dialogue: "That's... me."
+      }
+    ];
+  } else {
+    scenes = [
+      {
+        name: "THE BEGINNING",
+        visual: `Establish ${setting}. Introduce the ${subject} alone in the environment. Show the surroundings, atmosphere and the first hint that something is unusual.`,
+        camera: "Wide establishing shot, slowly moving toward the protagonist.",
+        lighting: "Atmospheric lighting with carefully placed highlights and shadows.",
+        narration: `Everything seemed ordinary in ${setting}, until the day that changed everything.`,
+        dialogue: "Something doesn't feel right."
+      },
+      {
+        name: "THE DISCOVERY",
+        visual: `The ${subject} follows clues and discovers ${mystery}. Show the discovery clearly through the character's actions and reactions.`,
+        camera: "Slow tracking shot, followed by a close-up of the discovery.",
+        lighting: "Focused highlights and dramatic contrast around the discovery.",
+        narration: `What seemed impossible was suddenly right in front of them.`,
+        dialogue: "Wait... what is that?"
+      },
+      {
+        name: "THE FINAL REVELATION",
+        visual: `The discovery changes everything. The ${subject} notices one final detail that reveals the true importance of ${mystery}. End on a striking visual cliffhanger.`,
+        camera: "Slow dramatic push-in, ending on a close-up of the protagonist's reaction.",
+        lighting: "Low-key cinematic lighting with a dramatic final highlight.",
+        narration: "But the greatest mystery was still waiting to be revealed.",
+        dialogue: "This is only the beginning..."
+      }
+    ];
+  }
+
+  const baseTime = Math.floor(totalDuration / scenes.length);
+  const remainder = totalDuration % scenes.length;
 
   let script = `FRAMEVERSE STUDIO
 CINEMATIC STORY SCRIPT
@@ -235,15 +303,14 @@ STORY IDEA:
 ${idea}
 
 GENRE: ${genre}
-DURATION: ${duration} seconds
+DURATION: ${totalDuration} seconds
 
 `;
 
-  for (let i = 0; i < sceneCount; i++) {
-    const scene = scenes[i];
-    const seconds = baseDuration + (i < remainder ? 1 : 0);
+  scenes.forEach((scene, index) => {
+    const sceneDuration = baseTime + (index < remainder ? 1 : 0);
 
-    script += `SCENE ${i + 1}: ${scene.title}
+    script += `SCENE ${index + 1}: ${scene.name}
 
 VISUAL:
 ${scene.visual}
@@ -254,36 +321,44 @@ ${scene.camera}
 LIGHTING:
 ${scene.lighting}
 
-DURATION: ${seconds} seconds
+DURATION: ${sceneDuration} seconds
 
 NARRATION:
 ${scene.narration}
 
 DIALOGUE:
-${scene.dialogue}
+${subject.charAt(0).toUpperCase() + subject.slice(1)}: ${scene.dialogue}
 
 ----------------------------
 
 `;
-  }
+  });
 
   script += `FINAL NOTE:
 End with a memorable cinematic moment.
 
 Generated with FRAMEVERSE STUDIO.`;
 
-  const output = document.getElementById("output");
   output.textContent = script;
   output.style.display = "block";
-  document.getElementById("copyButton").style.display = "inline-block";
+  copyButton.style.display = "inline-block";
 }
 
 function copyScript() {
-  const text = document.getElementById("output").textContent;
+  const output = document.getElementById("output");
 
-  navigator.clipboard.writeText(text)
-    .then(() => alert("Script copied successfully!"))
-    .catch(() => alert("Please select and copy the script manually."));
+  navigator.clipboard.writeText(output.textContent)
+    .then(() => {
+      const copyButton = document.getElementById("copyButton");
+      copyButton.textContent = "Copied!";
+
+      setTimeout(() => {
+        copyButton.textContent = "Copy Script";
+      }, 1500);
+    })
+    .catch(() => {
+      alert("Copy failed. Please select and copy the script manually.");
+    });
 }
 
 
