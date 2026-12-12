@@ -168,20 +168,100 @@
 </footer>
 
 <script>
+  
 function generateScript() {
   const idea = document.getElementById("idea").value.trim();
   const genre = document.getElementById("genre").value;
-  const duration = document.getElementById("duration").value;
+  const duration = Number(document.getElementById("duration").value);
 
   if (!idea) {
     alert("Please enter a story idea first!");
     return;
   }
 
-  const scenes = duration === "30" ? 3 :
-                 duration === "60" ? 4 : 5;
+  const sceneCount = duration === 30 ? 3 :
+                     duration === 60 ? 4 : 5;
 
-  const sceneLength = Math.round(duration / scenes);
+  const baseDuration = Math.floor(duration / sceneCount);
+  const remainder = duration % sceneCount;
+
+  const styles = {
+    "Science Fiction": {
+      setting: "futuristic atmosphere, advanced technology and mysterious discoveries",
+      discovery: "an unexplained signal reveals something beyond human understanding",
+      conflict: "technology begins behaving unpredictably, creating a dangerous mystery",
+      twist: "the mysterious signal appears to have a connection to the protagonist",
+      ending: "a mysterious revelation opens the door to a much larger universe"
+    },
+    "Fantasy": {
+      setting: "an ancient world filled with magic, forgotten kingdoms and secrets",
+      discovery: "a forgotten magical object reveals an extraordinary power",
+      conflict: "an ancient force awakens and threatens everything around the hero",
+      twist: "the hero discovers an unexpected truth about their own destiny",
+      ending: "a magical revelation changes the future of the kingdom"
+    },
+    "Drama": {
+      setting: "an emotionally rich world with personal struggles and meaningful relationships",
+      discovery: "an unexpected revelation changes the protagonist's understanding of the past",
+      conflict: "a difficult decision puts everything important at risk",
+      twist: "the protagonist realizes that the truth is more complicated than expected",
+      ending: "an emotional final moment gives the story a lasting meaning"
+    },
+    "Mystery": {
+      setting: "a mysterious atmosphere filled with clues and unanswered questions",
+      discovery: "a strange clue connects several seemingly unrelated events",
+      conflict: "new evidence challenges everything the protagonist believes",
+      twist: "the hidden truth is completely different from the original assumption",
+      ending: "one final clue reveals a surprising connection"
+    },
+    "Adventure": {
+      setting: "a vast unexplored world filled with extraordinary locations",
+      discovery: "an unexpected discovery leads the hero toward an unknown destination",
+      conflict: "a major obstacle tests the hero's determination",
+      twist: "an unexpected discovery changes the entire journey",
+      ending: "the journey concludes with a spectacular new beginning"
+    }
+  };
+
+  const style = styles[genre] || styles["Science Fiction"];
+
+  const scenes = [
+    {
+      title: "The Opening",
+      visual: `Establish the world of the story: ${idea}. Introduce the main character in a visually striking environment. Use atmospheric details to establish the mood and create curiosity.`,
+      camera: "Wide establishing shot with a slow cinematic push-in",
+      lighting: "Atmospheric lighting with deep shadows and subtle highlights",
+      narration: `Every extraordinary journey begins with a moment that changes everything. ${style.setting}.`
+    },
+    {
+      title: "The Discovery",
+      visual: `Show the protagonist noticing something unexpected connected to the central story: ${idea}. Build tension through environmental details, close-up reactions and a significant discovery. ${style.discovery}.`,
+      camera: "Slow tracking shot followed by a detailed close-up",
+      lighting: "Dramatic contrast with focused highlights",
+      narration: "At first, it seemed like an ordinary discovery. But something about it was not right."
+    },
+    {
+      title: "The Conflict",
+      visual: `The protagonist faces the consequences of the discovery. Show a clear visual obstacle, emotional reaction and increasing tension. ${style.conflict}.`,
+      camera: "Dynamic tracking shot with dramatic close-ups",
+      lighting: "Low-key cinematic lighting with strong contrast",
+      narration: "Then everything changed. The truth was far more dangerous than anyone could have imagined."
+    },
+    {
+      title: "The Turning Point",
+      visual: `The protagonist makes a crucial decision that changes the direction of the story. Reveal an important clue or unexpected development. ${style.twist}.`,
+      camera: "Slow-motion close-up transitioning into a sweeping wide shot",
+      lighting: "Strong directional light with atmospheric shadows",
+      narration: "There was only one choice left. Face the unknown, or lose everything."
+    },
+    {
+      title: "The Ending",
+      visual: `Bring the central story idea to a memorable cinematic conclusion: ${idea}. Deliver an emotional or surprising final image. ${style.ending}.`,
+      camera: "Epic wide closing shot with a slow cinematic pull-back",
+      lighting: "Beautiful atmospheric lighting with a dramatic final highlight",
+      narration: "And just when the journey seemed complete, a new mystery began."
+    }
+  ];
 
   let script = `FRAMEVERSE STUDIO
 CINEMATIC STORY SCRIPT
@@ -194,40 +274,55 @@ DURATION: ${duration} seconds
 
 `;
 
-  const sceneNames = [
-    "The Opening",
-    "The Discovery",
-    "The Conflict",
-    "The Turning Point",
-    "The Ending"
-  ];
+  for (let i = 0; i < sceneCount; i++) {
+    const scene = scenes[i];
+    const seconds = baseDuration + (i < remainder ? 1 : 0);
 
-  for (let i = 0; i < scenes; i++) {
-    script += `SCENE ${i + 1}: ${sceneNames[i]}
+    script += `SCENE ${i + 1}: ${scene.title}
 
 VISUAL:
-Create a cinematic scene based on: ${idea}
+${scene.visual}
 
 CAMERA:
-${i === 0 ? "Wide establishing shot" :
-  i === 1 ? "Slow tracking shot" :
-  i === 2 ? "Dramatic close-up" :
-  i === 3 ? "Dynamic cinematic movement" :
-  "Epic wide closing shot"}
+${scene.camera}
 
 LIGHTING:
-${i % 2 === 0 ? "Atmospheric cinematic lighting" :
-  "Dramatic contrast and soft highlights"}
+${scene.lighting}
 
-DURATION: ${sceneLength} seconds
+DURATION: ${seconds} seconds
 
 NARRATION:
-Develop the story naturally and maintain suspense.
+${scene.narration}
+
+DIALOGUE:
+${i === 0 ? "Introduce the protagonist." :
+  i === sceneCount - 1 ? "Deliver the final memorable line." :
+  "Use a short line of dialogue to develop the story."}
 
 ----------------------------
 
 `;
   }
+
+  script += `FINAL NOTE:
+End with a memorable cinematic moment that leaves the audience thinking.
+
+Generated with FRAMEVERSE STUDIO.`;
+
+  const output = document.getElementById("output");
+  output.textContent = script;
+  output.style.display = "block";
+  document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyScript() {
+  const text = document.getElementById("output").textContent;
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Script copied successfully!"))
+    .catch(() => alert("Please select and copy the script manually."));
+}
+
 
   script += "FINAL NOTE:\nEnd with a memorable cinematic moment.";
 
