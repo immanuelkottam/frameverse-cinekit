@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAMEVERSE STUDIO</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: #f5f5f5;
+    }
+
+    header {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: #ff8050;
+    }
+
+    header span {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 65px auto;
+      padding: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .intro h1 {
+      font-size: 45px;
+      margin-bottom: 12px;
+    }
+
+    .intro p { color: #aaa; }
+
+    .panel {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 10px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      background: #101010;
+      border: 1px solid #444;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: #ff8050;
+      color: #111;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 22px;
+    }
+
+    button:hover { background: #ff9b73; }
+
+    #output {
+      margin-top: 30px;
+      padding: 20px;
+      background: #101010;
+      border: 1px solid #444;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 35px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FRAMEVERSE</div>
+  <span>AI CINEMATIC STUDIO</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Imagine. Create. Cinematize.</h1>
+    <p>Turn your imagination into cinematic stories.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Cinematic Script Generator</h2>
+    <p>Start with an idea. Build your own story.</p>
+
+    <label for="idea">Your Story Idea</label>
+    <textarea id="idea"
+      placeholder="Example: A lonely astronaut discovers a mysterious planet..."></textarea>
+
+    <label for="genre">Choose Genre</label>
+    <select id="genre">
+      <option>Science Fiction</option>
+      <option>Fantasy</option>
+      <option>Drama</option>
+      <option>Mystery</option>
+      <option>Adventure</option>
+    </select>
+
+    <label for="duration">Video Duration</label>
+    <select id="duration">
+      <option value="30">30 seconds</option>
+      <option value="60">60 seconds</option>
+      <option value="90">90 seconds</option>
+    </select>
+
+    <button onclick="generateScript()">
+      Generate Cinematic Script
+    </button>
+
+    <div id="output"></div>
+
+    <button id="copyButton" onclick="copyScript()"
+      style="display:none">
+      Copy Script
+    </button>
+  </section>
+</main>
+
+<footer>
+  FRAMEVERSE STUDIO · Stories Beyond Imagination
+</footer>
+
+<script>
+function generateScript() {
+  const idea = document.getElementById("idea").value.trim();
+  const genre = document.getElementById("genre").value;
+  const duration = document.getElementById("duration").value;
+
+  if (!idea) {
+    alert("Please enter a story idea first!");
+    return;
+  }
+
+  const scenes = duration === "30" ? 3 :
+                 duration === "60" ? 4 : 5;
+
+  const sceneLength = Math.round(duration / scenes);
+
+  let script = `FRAMEVERSE STUDIO
+CINEMATIC STORY SCRIPT
+
+STORY IDEA:
+${idea}
+
+GENRE: ${genre}
+DURATION: ${duration} seconds
+
+`;
+
+  const sceneNames = [
+    "The Opening",
+    "The Discovery",
+    "The Conflict",
+    "The Turning Point",
+    "The Ending"
+  ];
+
+  for (let i = 0; i < scenes; i++) {
+    script += `SCENE ${i + 1}: ${sceneNames[i]}
+
+VISUAL:
+Create a cinematic scene based on: ${idea}
+
+CAMERA:
+${i === 0 ? "Wide establishing shot" :
+  i === 1 ? "Slow tracking shot" :
+  i === 2 ? "Dramatic close-up" :
+  i === 3 ? "Dynamic cinematic movement" :
+  "Epic wide closing shot"}
+
+LIGHTING:
+${i % 2 === 0 ? "Atmospheric cinematic lighting" :
+  "Dramatic contrast and soft highlights"}
+
+DURATION: ${sceneLength} seconds
+
+NARRATION:
+Develop the story naturally and maintain suspense.
+
+----------------------------
+
+`;
+  }
+
+  script += "FINAL NOTE:\nEnd with a memorable cinematic moment.";
+
+  const output = document.getElementById("output");
+  output.textContent = script;
+  output.style.display = "block";
+  document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyScript() {
+  const text = document.getElementById("output").textContent;
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Script copied successfully!"))
+    .catch(() => alert("Please select and copy the script manually."));
+}
+</script>
+
+</body>
+</html>
